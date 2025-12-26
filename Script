@@ -1,0 +1,76 @@
+-- 1. Carregar a Biblioteca (Orion Library)
+local OrionLib = loadstring(game:HttpGet(('https://raw.githubusercontent.com/shlexware/Orion/main/source')))()
+
+-- 2. Criar a Janela Principal
+local Window = OrionLib:MakeWindow({
+    Name = "Meu Primeiro Hub", 
+    HidePremium = false, 
+    SaveConfig = true, 
+    ConfigFolder = "MeuHubConfig"
+})
+
+-- 3. Criar uma Aba (Tab)
+-- Aqui criamos a aba "Jogador"
+local TabPlayer = Window:MakeTab({
+	Name = "Jogador",
+	Icon = "rbxassetid://4483345998", -- ID de imagem do Roblox
+	PremiumOnly = false
+})
+
+-- 4. Adicionar Funcionalidades (Elementos)
+
+-- Exemplo A: Slider de Velocidade (WalkSpeed)
+TabPlayer:AddSlider({
+	Name = "Velocidade (WalkSpeed)",
+	Min = 16,
+	Max = 500,
+	Default = 16,
+	Color = Color3.fromRGB(255,255,255),
+	Increment = 1,
+	ValueName = "Speed",
+	Callback = function(Value)
+		-- O que acontece quando move o slider:
+		if game.Players.LocalPlayer.Character then
+            game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
+        end
+	end    
+})
+
+-- Exemplo B: Slider de Pulo (JumpPower)
+TabPlayer:AddSlider({
+	Name = "Força do Pulo",
+	Min = 50,
+	Max = 500,
+	Default = 50,
+	Color = Color3.fromRGB(255,255,255),
+	Increment = 1,
+	ValueName = "Power",
+	Callback = function(Value)
+		if game.Players.LocalPlayer.Character then
+            game.Players.LocalPlayer.Character.Humanoid.UseJumpPower = true
+            game.Players.LocalPlayer.Character.Humanoid.JumpPower = Value
+        end
+	end    
+})
+
+-- Exemplo C: Botão Simples
+TabPlayer:AddButton({
+	Name = "Resetar Personagem",
+	Callback = function()
+            if game.Players.LocalPlayer.Character then
+                game.Players.LocalPlayer.Character:BreakJoints()
+            end
+  	end    
+})
+
+-- 5. Criar outra Aba (Ex: Visuais ou Misc)
+local TabMisc = Window:MakeTab({
+	Name = "Outros",
+	Icon = "rbxassetid://4483345998",
+	PremiumOnly = false
+})
+
+TabMisc:AddLabel("Este é um texto informativo.")
+
+-- 6. Inicializar a UI
+OrionLib:Init()
